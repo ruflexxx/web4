@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>airpeach</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="cyber-header">
+            <h1><i ></i> airpeach</h1>
+            <nav class="cyber-nav">
+                <a href="#" id="homeLink"><i class="fas fa-home"></i> Home</a>
+                <a href="#" id="loginLink"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="#" id="registerLink"><i class="fas fa-user-plus"></i> Register</a>
+                <a href="#" id="logoutLink" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                <a href="#" id="createPostLink" style="display:none;"><i class="fas fa-plus-circle"></i> New Post</a>
+                <a href="#" id="myPostsLink" style="display:none;"><i class="fas fa-user"></i> My Posts</a>
+                <a href="#" id="searchByIdLink" style="display:none;"><i class="fas fa-search"></i> Search by ID</a>
+            </nav>
+        </header>
+
+        <main class="cyber-main">
+            <section id="authSection" class="cyber-card">
+                <!-- Auth forms injected here -->
+            </section>
+
+            <section id="blogSection" class="cyber-card">
+                <div class="section-header">
+                    <h2><i class="fas fa-blog"></i> LATEST POSTS</h2>
+                    <div class="section-controls">
+                        <button id="refreshPosts" class="cyber-button-small"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    </div>
+                </div>
+                <div id="blogPosts" class="posts-grid">
+                    <!-- Posts loaded here -->
+                </div>
+            </section>
+
+            <section id="createPostSection" class="cyber-card" style="display:none;">
+                <h2><i class="fas fa-edit"></i> CREATE NEW POST</h2>
+                <form id="createPostForm" class="cyber-form">
+                    <div class="input-group">
+                        <input type="text" id="postTitle" placeholder="TITLE" required class="cyber-input">
+                        <div class="error-message" id="postTitleError"></div>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="postBody" placeholder="BODY CONTENT" required class="cyber-textarea"></textarea>
+                        <div class="error-message" id="postBodyError"></div>
+                    </div>
+                    <button type="submit" class="cyber-button"><i class="fas fa-paper-plane"></i> PUBLISH</button>
+                </form>
+            </section>
+
+            <section id="searchByIdSection" class="cyber-card" style="display:none;">
+                <h2><i class="fas fa-search"></i> SEARCH POST BY ID</h2>
+                <form id="searchByIdForm" class="cyber-form">
+                    <div class="input-group">
+                        <input type="text" id="postIdInput" placeholder="POST ID" required class="cyber-input">
+                        <div class="error-message" id="postIdError"></div>
+                    </div>
+                    <button type="submit" class="cyber-button"><i class="fas fa-search"></i> SEARCH</button>
+                </form>
+                <div id="singlePostResult" class="post-result"></div>
+            </section>
+
+            <section id="myPostsSection" class="cyber-card" style="display:none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-user"></i> MY POSTS</h2>
+                    <div class="section-controls">
+                        <button id="refreshMyPosts" class="cyber-button-small"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    </div>
+                </div>
+                <div id="myPostsContainer" class="posts-grid">
+                    <!-- My posts loaded here -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="cyber-footer">
+            <p><i class="fas fa-shield-alt"></i> Private</p>
+            <p class="neon-text">ENCRYPTED COMMUNICATION ACTIVE</p>
+        </footer>
+    </div>
+
+    <div class="cyber-grid"></div>
+    <script src="script.js"></script>
+</body>
+</html>
